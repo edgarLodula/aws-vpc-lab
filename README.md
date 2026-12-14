@@ -144,9 +144,21 @@ O Gateway Endpoint S3 e a NACL não geram custo. Depois de qualquer destruição
 
 ## O que aprendi
 
-[REESCREVER com 2 ou 3 lições específicas, por exemplo as dos erros 2 e 4. O texto abaixo é genérico.]
+Entrei no projeto esperando algo bem mais simples. Achei que montar uma VPC com subnets fosse criar uns recursos e pronto, e descobri o quanto de conceito precisa estar certo para a rede funcionar.
 
-Esperava um processo bem mais simples e com menos conceitos. Não imaginava a quantidade de peças que precisam estar certas para uma VPC funcionar. Ao final, aprendi a montar a VPC com subnets, configurar a comunicação entre elas e com a internet, reduzir custo de tráfego que passaria pelo NAT e publicar a aplicação atrás de um ALB.
+Rede e endereçamento. Aprendi a ler CIDR e a planejar a faixa da VPC e das subnets, sabendo que a AWS reserva 5 endereços em cada subnet. Entendi que uma subnet só é pública por causa da rota para o Internet Gateway, e não por uma configuração dela. Também aprendi que o NAT Gateway precisa ficar numa subnet pública e que ele deixa as instâncias privadas saírem para a internet sem aceitar conexões vindas de fora.
+
+Duas camadas de segurança, com lógicas diferentes. Os Security Groups guardam o estado da conexão, e referenciar um SG por outro mantém as regras corretas mesmo quando os IPs mudam. A NACL não guarda estado, então a volta do tráfego precisa de regra própria nas portas efêmeras (1024-65535). Errei isso na primeira tentativa e vi na prática o Target Group ficar unhealthy quando removi essas regras.
+
+Acesso e permissões. Usei o Session Manager no lugar do SSH, com uma role de menor privilégio, e deixei o IMDSv2 obrigatório para dificultar o roubo de credenciais por SSRF.
+
+Alta disponibilidade e elasticidade. Montei o ALB, o Target Group e o Auto Scaling Group em duas zonas de disponibilidade. Quando terminei uma instância, a página continuou no ar, e a minha primeira explicação estava errada: quem manteve o serviço foi a redundância (havia outra instância saudável), e o ASG só repôs a capacidade depois.
+
+Custo. Vi que NAT Gateway, ALB e IPv4 público cobram por hora mesmo sem uso, e que o Gateway Endpoint do S3 não cobra e evita o custo de dados do NAT. Passei a destruir tudo ao fim de cada sessão, na ordem certa, e a conferir se sobrou algum Elastic IP.
+
+Erros que me ensinaram mais. Criei a route table na VPC errada, coloquei o NAT numa subnet privada e deixei as subnets na mesma zona de disponibilidade. Cada erro mostrou uma regra de como a rede da AWS funciona, e aprendi a diagnosticar conferindo VPC, AZ, rotas e associações antes de procurar um problema mais complexo.
+
+Infraestrutura como código. Depois de montar tudo à mão, reescrevi o ambiente em Terraform, com apply e destroy, e adicionei um CI que verifica formatação, validade e segurança do código. Isso me mostrou a diferença entre entender o console e conseguir reproduzir o ambiente de forma repetível e revisável.
 
 ## Limitações e trade-offs
 
