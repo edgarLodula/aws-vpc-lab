@@ -31,10 +31,10 @@ VPC, subnets, Internet Gateway, NAT Gateway, route tables, Security Groups, Netw
 | Recurso | CIDR | AZ |
 |---|---|---|
 | VPC | `10.0.0.0/16` | n/a |
-| public-a | `10.0.1.0/24` | [CONFIRMAR NO CONSOLE: criada em us-east-1d] |
-| public-b | `10.0.2.0/24` | [CONFIRMAR NO CONSOLE: AZ escolhida na recriação] |
-| private-a | `10.0.11.0/24` | [CONFIRMAR NO CONSOLE: criada em us-east-1d] |
-| private-b | `10.0.12.0/24` | [CONFIRMAR NO CONSOLE: AZ escolhida na recriação] |
+| public-a | `10.0.1.0/24` | us-east-1d |
+| public-b | `10.0.2.0/24` | us-east-1a |
+| private-a | `10.0.11.0/24` | us-east-1d |
+| private-b | `10.0.12.0/24` | us-east-1a |
 
 Decisões: `/16` na VPC é o maior bloco que a AWS aceita e deixa espaço para crescer; `/24` por subnet dá 251 IPs utilizáveis (a AWS reserva 5); a numeração separa públicas (1x) de privadas (11x) e deixa faixas livres para subnets futuras.
 
@@ -74,7 +74,7 @@ Decisões: `/16` na VPC é o maior bloco que a AWS aceita e deixa espaço para c
 
 **Nota sobre a regra 120 (DNS):** a documentação da AWS informa que as NACLs não filtram o tráfego para o resolvedor DNS da VPC (o endereço VPC+2, aqui `10.0.0.2`). Ela não faz mal, mas não é necessária, e por isso não existe na versão em Terraform.
 
-As regras 130 e 140 de saída foram removidas de propósito num teste para observar o `tg-app` ficar `unhealthy` e, depois, restauradas. [CONFIRMAR: mantenha esta frase só se você viu isso acontecer; acrescente o status observado e o tempo.]
+As regras 130 e 140 de saída foram removidas de propósito num teste para observar o `tg-app` ficar `unhealthy` e, depois, restauradas. Observei os targets ficarem `unhealthy` e, depois de restaurar as regras, voltarem a `healthy`.
 
 ## User data
 
