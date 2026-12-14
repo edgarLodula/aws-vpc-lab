@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 840" width="1180" height="840" font-family="Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<defs><marker id="mb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d6fdc"/></marker><marker id="mo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e07b00"/></marker><marker id="mg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e8b3d"/></marker></defs>
+<rect x="160" y="30" width="980" height="700" rx="2" fill="none" stroke="#147EBA" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="172" y="50" font-size="11" font-weight="700" fill="#ffffff" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">Região us-east-1</text>
+<text x="172" y="50" font-size="11" font-weight="700" fill="#147EBA">Região us-east-1</text>
+<rect x="210" y="60" width="740" height="650" rx="2" fill="none" stroke="#248814" stroke-width="1.6"/>
+<text x="222" y="80" font-size="11" font-weight="700" fill="#ffffff" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">VPC projeto-ed-lab  10.0.0.0/16</text>
+<text x="222" y="80" font-size="11" font-weight="700" fill="#248814">VPC projeto-ed-lab  10.0.0.0/16</text>
+<rect x="240" y="95" width="330" height="590" rx="2" fill="none" stroke="#147EBA" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="252" y="115" font-size="11" font-weight="700" fill="#ffffff" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">us-east-1a</text>
+<text x="252" y="115" font-size="11" font-weight="700" fill="#147EBA">us-east-1a</text>
+<rect x="590" y="95" width="330" height="590" rx="2" fill="none" stroke="#147EBA" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="602" y="115" font-size="11" font-weight="700" fill="#ffffff" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">us-east-1b</text>
+<text x="602" y="115" font-size="11" font-weight="700" fill="#147EBA">us-east-1b</text>
+<rect x="255" y="125" width="300" height="235" rx="2" fill="#F2F6E8" stroke="#7AA116" stroke-width="1.6"/>
+<text x="267" y="145" font-size="11" font-weight="700" fill="#ffffff" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">public-a  10.0.1.0/24</text>
+<text x="267" y="145" font-size="11" font-weight="700" fill="#7AA116">public-a  10.0.1.0/24</text>
+<rect x="605" y="125" width="300" height="235" rx="2" fill="#F2F6E8" stroke="#7AA116" stroke-width="1.6"/>
+<text x="617" y="145" font-size="11" font-weight="700" fill="#ffffff" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">public-b  10.0.2.0/24</text>
+<text x="617" y="145" font-size="11" font-weight="700" fill="#7AA116">public-b  10.0.2.0/24</text>
+<rect x="255" y="405" width="300" height="270" rx="2" fill="#E6F2F8" stroke="#147EBA" stroke-width="1.6"/>
+<text x="267" y="665" font-size="11" font-weight="700" fill="#ffffff" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">private-a  10.0.11.0/24</text>
+<text x="267" y="665" font-size="11" font-weight="700" fill="#147EBA">private-a  10.0.11.0/24</text>
+<rect x="605" y="405" width="300" height="270" rx="2" fill="#E6F2F8" stroke="#147EBA" stroke-width="1.6"/>
+<text x="617" y="665" font-size="11" font-weight="700" fill="#ffffff" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">private-b  10.0.12.0/24</text>
+<text x="617" y="665" font-size="11" font-weight="700" fill="#147EBA">private-b  10.0.12.0/24</text>
+<rect x="272" y="455" width="616" height="185" rx="2" fill="none" stroke="#ED7100" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="284" y="630" font-size="11" font-weight="700" fill="#ffffff" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">Auto Scaling Group  (mín 2, máx 4)</text>
+<text x="284" y="630" font-size="11" font-weight="700" fill="#ED7100">Auto Scaling Group  (mín 2, máx 4)</text>
+<rect x="275" y="155" width="610" height="62" rx="8" fill="#EDE7FA" stroke="#8C4FFF" stroke-width="1.6"/>
+<text x="580.0" y="181" text-anchor="middle" font-size="12" font-weight="700" fill="#5b2fb5">Application Load Balancer  (nós em public-a e public-b)</text>
+<text x="580.0" y="201" text-anchor="middle" font-size="10" fill="#5b2fb5">sg: alb-sg  |  listener HTTP 80</text>
+<path d="M130,190 L178,190" fill="none" stroke="#1d6fdc" stroke-width="2.4" marker-end="url(#mb)"/>
+<path d="M240,192 L275,186" fill="none" stroke="#1d6fdc" stroke-width="2.4" marker-end="url(#mb)"/>
+<path d="M470,217 L470,480" fill="none" stroke="#1d6fdc" stroke-width="2.4" marker-end="url(#mb)"/>
+<text x="478.0" y="348.5" font-size="9" fill="#ffffff" font-weight="700" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">HTTP 80</text>
+<text x="478.0" y="348.5" font-size="9" fill="#1d6fdc" font-weight="700">HTTP 80</text>
+<path d="M770,217 L770,480" fill="none" stroke="#1d6fdc" stroke-width="2.4" marker-end="url(#mb)"/>
+<text x="778.0" y="348.5" font-size="9" fill="#ffffff" font-weight="700" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">HTTP 80</text>
+<text x="778.0" y="348.5" font-size="9" fill="#1d6fdc" font-weight="700">HTTP 80</text>
+<path d="M442,520 L300,520 L300,320" fill="none" stroke="#e07b00" stroke-width="2.4" stroke-dasharray="7 5" marker-end="url(#mo)"/>
+<path d="M272,282 L236,214" fill="none" stroke="#e07b00" stroke-width="2.4" stroke-dasharray="7 5" marker-end="url(#mo)"/>
+<path d="M180,212 L130,212" fill="none" stroke="#e07b00" stroke-width="2.4" stroke-dasharray="7 5" marker-end="url(#mo)"/>
+<path d="M798,520 L918,540" fill="none" stroke="#2e8b3d" stroke-width="2.4" stroke-dasharray="7 5" marker-end="url(#mg)"/>
+<path d="M982,540 L1020,540" fill="none" stroke="#2e8b3d" stroke-width="2.4" stroke-dasharray="7 5" marker-end="url(#mg)"/>
+<ellipse cx="75" cy="200" rx="46" ry="30" fill="#ffffff" stroke="#232F3E" stroke-width="2"/>
+<text x="75" y="205" text-anchor="middle" font-size="12" font-weight="700" fill="#232F3E">Internet</text>
+<text x="75" y="250" text-anchor="middle" font-size="10" fill="#232F3E">usuário</text>
+<rect x="182.0" y="172.0" width="56" height="56" rx="6" fill="#8C4FFF"/>
+<text x="210" y="205" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">IGW</text>
+<text x="210" y="150.0" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">Internet</text>
+<text x="210" y="150.0" text-anchor="middle" font-size="10" font-weight="700" fill="#232F3E">Internet</text>
+<text x="210" y="164.0" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">Gateway</text>
+<text x="210" y="164.0" text-anchor="middle" font-size="10" font-weight="700" fill="#232F3E">Gateway</text>
+<rect x="272.0" y="262.0" width="56" height="56" rx="6" fill="#8C4FFF"/>
+<text x="300" y="295" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">NAT</text>
+<text x="336.0" y="288" font-size="10" font-weight="700" fill="#ffffff" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">NAT Gateway</text>
+<text x="336.0" y="288" font-size="10" font-weight="700" fill="#232F3E">NAT Gateway</text>
+<text x="336.0" y="304" font-size="9" fill="#ffffff" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">Elastic IP</text>
+<text x="336.0" y="304" font-size="9" fill="#4b5563">Elastic IP</text>
+<rect x="442.0" y="482.0" width="56" height="56" rx="6" fill="#ED7100"/>
+<text x="470" y="515" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">EC2</text>
+<text x="470" y="554.0" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">EC2</text>
+<text x="470" y="554.0" text-anchor="middle" font-size="10" font-weight="700" fill="#232F3E">EC2</text>
+<text x="470" y="569.0" text-anchor="middle" font-size="9" fill="#ffffff" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">10.0.11.x  sem IP público</text>
+<text x="470" y="569.0" text-anchor="middle" font-size="9" fill="#4b5563">10.0.11.x  sem IP público</text>
+<rect x="742.0" y="482.0" width="56" height="56" rx="6" fill="#ED7100"/>
+<text x="770" y="515" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">EC2</text>
+<text x="770" y="554.0" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">EC2</text>
+<text x="770" y="554.0" text-anchor="middle" font-size="10" font-weight="700" fill="#232F3E">EC2</text>
+<text x="770" y="569.0" text-anchor="middle" font-size="9" fill="#ffffff" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">10.0.12.x  sem IP público</text>
+<text x="770" y="569.0" text-anchor="middle" font-size="9" fill="#4b5563">10.0.12.x  sem IP público</text>
+<rect x="922.0" y="512.0" width="56" height="56" rx="6" fill="#8C4FFF"/>
+<text x="950" y="545" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">VPCE</text>
+<text x="950" y="584.0" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">Gateway Endpoint</text>
+<text x="950" y="584.0" text-anchor="middle" font-size="10" font-weight="700" fill="#232F3E">Gateway Endpoint</text>
+<text x="950" y="599.0" text-anchor="middle" font-size="9" fill="#ffffff" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">S3 (prefix list)</text>
+<text x="950" y="599.0" text-anchor="middle" font-size="9" fill="#4b5563">S3 (prefix list)</text>
+<rect x="1022.0" y="512.0" width="56" height="56" rx="6" fill="#7AA116"/>
+<text x="1050" y="545" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">S3</text>
+<text x="1050" y="584.0" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">Amazon S3</text>
+<text x="1050" y="584.0" text-anchor="middle" font-size="10" font-weight="700" fill="#232F3E">Amazon S3</text>
+<text x="615" y="300" font-size="10" font-style="italic" fill="#ffffff" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">rt-public:</text>
+<text x="615" y="300" font-size="10" font-style="italic" fill="#4b5563">rt-public:</text>
+<text x="615" y="316" font-size="10" font-style="italic" fill="#ffffff" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">0.0.0.0/0 → IGW</text>
+<text x="615" y="316" font-size="10" font-style="italic" fill="#4b5563">0.0.0.0/0 → IGW</text>
+<text x="270" y="703" font-size="10" font-style="italic" fill="#ffffff" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">rt-private: 0.0.0.0/0 → NAT   |   pl-s3 → endpoint   |   nacl-private   |   sg: app-sg</text>
+<text x="270" y="703" font-size="10" font-style="italic" fill="#4b5563">rt-private: 0.0.0.0/0 → NAT   |   pl-s3 → endpoint   |   nacl-private   |   sg: app-sg</text>
+<line x1="40" y1="775" x2="84" y2="775" stroke="#1d6fdc" stroke-width="2.6"/>
+<text x="94" y="779" font-size="10" fill="#232F3E">Entrada: usuário → IGW → ALB → EC2 (pelo IP privado)</text>
+<line x1="456.8" y1="775" x2="500.8" y2="775" stroke="#e07b00" stroke-width="2.6" stroke-dasharray="7 5"/>
+<text x="510.8" y="779" font-size="10" fill="#232F3E">Saída: EC2 → NAT → IGW → internet</text>
+<line x1="752.0" y1="775" x2="796.0" y2="775" stroke="#2e8b3d" stroke-width="2.6" stroke-dasharray="7 5"/>
+<text x="806.0" y="779" font-size="10" fill="#232F3E">S3: EC2 → Gateway Endpoint (sem NAT)</text>
+<text x="40" y="808" font-size="9" fill="#6b7280">Ícones simplificados (não são os ícones oficiais da AWS). Versão editável com a biblioteca da AWS: architecture.drawio.</text>
+</svg>
