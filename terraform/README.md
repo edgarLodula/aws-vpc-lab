@@ -74,4 +74,4 @@ O estado fica local (`terraform.tfstate`), e o `.gitignore` o exclui porque ele 
 
 ## O que foi e o que não foi verificado
 
-O código passou na varredura do Checkov e foi lido como HCL sem erros de sintaxe. O `terraform fmt`, o `terraform validate` e o `apply` não foram executados no ambiente em que o código foi escrito (sem acesso ao registry do Terraform); o primeiro `terraform fmt` e `validate` rodam no CI. Se o `fmt -check` do CI reclamar, rode `terraform fmt -recursive` e faça o commit.
+O CI (`terraform fmt -check`, `terraform validate` e Checkov) passou no GitHub Actions. O `terraform apply` ainda não foi executado, então a criação real dos recursos não foi testada. Se o `fmt -check` do CI reclamar, rode `terraform fmt -recursive` e faça o commit.

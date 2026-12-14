@@ -6,6 +6,8 @@ Laboratório de estudo em que montei uma VPC própria com uma aplicação web em
 
 **Região:** `us-east-1` (N. Virgínia)
 
+> **Status:** ambiente destruído após os testes para não gerar custo; o código Terraform passa no CI (fmt, validate e Checkov), mas o `apply` ainda não foi testado.
+
 ## Como usar o repositório
 
 | Quero... | Vá para |
@@ -158,7 +160,7 @@ Custo. Vi que NAT Gateway, ALB e IPv4 público cobram por hora mesmo sem uso, e 
 
 Erros que me ensinaram mais. Criei a route table na VPC errada, coloquei o NAT numa subnet privada e deixei as subnets na mesma zona de disponibilidade. Cada erro mostrou uma regra de como a rede da AWS funciona, e aprendi a diagnosticar conferindo VPC, AZ, rotas e associações antes de procurar um problema mais complexo.
 
-Infraestrutura como código. Depois de montar tudo à mão, reescrevi o ambiente em Terraform, com apply e destroy, e adicionei um CI que verifica formatação, validade e segurança do código. Isso me mostrou a diferença entre entender o console e conseguir reproduzir o ambiente de forma repetível e revisável.
+Infraestrutura como código. Depois de montar tudo à mão, reescrevi o ambiente em Terraform e adicionei um CI que verifica formatação, validade e segurança do código. Ainda falta testar o `apply`. Isso me mostrou a diferença entre entender o console e conseguir reproduzir o ambiente de forma repetível e revisável.
 
 ## Limitações e trade-offs
 
@@ -178,6 +180,8 @@ terraform apply
 terraform destroy
 ```
 
+O `apply` ainda não foi testado; o CI valida formatação, sintaxe e segurança.
+
 Detalhes, decisões de projeto e a lista de exceções de segurança estão no [terraform/README.md](terraform/README.md).
 
 ## Integração contínua
@@ -190,12 +194,7 @@ O workflow [`terraform-ci.yml`](.github/workflows/terraform-ci.yml) roda a cada 
 
 ## Evidências
 
-Prints do console e um GIF do ALB alternando instância e AZ ficam em `docs/img/`. O roteiro de captura, com o cuidado de ocultar o Account ID, está em [docs/evidencias.md](docs/evidencias.md).
-
-<!-- Depois de adicionar as imagens, descomente:
-![ALB alternando instância e AZ](docs/img/alb-balanceamento.gif)
-![Targets healthy nas duas AZs](docs/img/06-targets-healthy.png)
--->
+As capturas (prints do console e um GIF do ALB alternando instância e AZ) ainda não foram adicionadas. O roteiro do que será capturado, com o cuidado de ocultar o Account ID, está em [docs/evidencias.md](docs/evidencias.md).
 
 ## Estrutura do repositório
 
