@@ -1,6 +1,6 @@
 # AWS VPC Lab: aplicação web em EC2 com foco em rede
 
-[![terraform-ci](https://github.com/<seu-usuario>/<seu-repositorio>/actions/workflows/terraform-ci.yml/badge.svg)](https://github.com/<seu-usuario>/<seu-repositorio>/actions/workflows/terraform-ci.yml)
+[![terraform-ci](https://github.com/edgarLodula/aws-vpc-lab/actions/workflows/terraform-ci.yml/badge.svg)](https://github.com/edgarLodula/aws-vpc-lab/actions/workflows/terraform-ci.yml)
 
 Laboratório de estudo em que montei uma VPC própria com uma aplicação web em alta disponibilidade. Primeiro construí tudo à mão, pelo console da AWS, para entender a rede por baixo (endereçamento, roteamento, camadas de segurança e o caminho do tráfego). Depois reescrevi o ambiente em **Terraform**, com `apply` e `destroy`, e adicionei CI com verificação de formatação, validação e varredura de segurança.
 
